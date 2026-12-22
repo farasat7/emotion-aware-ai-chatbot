@@ -442,11 +442,31 @@ def render_insights_page() -> None:
     with left:
         st.markdown("### Mood over time")
         if mood_entries:
-            mood_df = pd.DataFrame(mood_entries)
-            trend = mood_df.groupby("date", as_index=False)["mood_score"].mean()
-            trend = trend.rename(columns={"mood_score": "Average mood (1–5)"}).set_index("date")
-            st.line_chart(trend, use_container_width=True)
-            st.caption("A personal reflection aid, not a health measurement.")
+            mood_df = pd.DataFrame(mood_entries).copy()
+
+            mood_df["mood_score"] = pd.to_numeric(
+                mood_df["mood_score"], errors="coerce"
+            )
+            mood_df = mood_df.dropna(subset=["mood_score"])
+
+            if not mood_df.empty:
+                trend = mood_df.reset_index(drop=True)
+                trend["Check-in"] = trend.index + 1
+
+                trend = trend.rename(
+                    columns={"mood_score": "Mood score (1–5)"}
+                )
+
+                st.line_chart(
+                    trend,
+                    x="Check-in",
+                    y="Mood score (1–5)",
+                    use_container_width=True
+                )
+
+                st.caption("Each point represents one mood check-in.")
+            else:
+                st.info("No valid mood scores available yet.")
         else:
             st.info("Add a mood check-in to see your trend.")
     with right:
@@ -454,7 +474,11 @@ def render_insights_page() -> None:
         if emotion_entries:
             emotion_df = pd.DataFrame(emotion_entries)
             counts = emotion_df["emotion"].value_counts().rename_axis("Emotion label").reset_index(name="Messages")
-            st.bar_chart(counts.set_index("Emotion label"), use_container_width=True)
+            st.bar_chart(
+    counts.set_index("Emotion label"),
+    color="#3F755D",
+    use_container_width=True
+)
             st.caption("Model labels can be wrong, especially for short, sarcastic, or mixed-language messages.")
         else:
             st.info("Start a conversation to see possible language cues here.")
