@@ -4,6 +4,20 @@ Mindful is a portfolio-ready AI/ML wellness-support prototype built with Python,
 
 > **Safety note:** Mindful is an educational prototype, not a therapist, diagnosis tool, medical device, crisis service, or emergency monitor. It must never replace professional care.
 
+## 📸 Application Screenshots
+
+### 1. Chat Interface
+![Mindful Chat](docs/images/chat.png)
+
+### 2. Mood Tracker
+![Mood Tracker](docs/images/mood-tracker.png)
+
+### 3. Insights Dashboard
+![Insights Dashboard](docs/images/insights.png)
+
+### 4. About & Safety
+![About and Safety](docs/images/about-safety.png)
+
 ## What makes this version better
 
 - **Context-aware conversation routing:** greetings, “how are you?”, thanks, identity questions, and capability questions are answered directly rather than being mistaken for emotional distress.
