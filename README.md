@@ -1,4 +1,4 @@
-# 🌿 Mindful — Emotion-Aware AI Wellness Companion
+# 🌿 Mindful - Emotion-Aware AI Wellness Companion
 
 Mindful is a portfolio-ready AI/ML wellness-support prototype built with Python, Streamlit, Hugging Face Transformers, and PyTorch. It estimates emotional cues in text, separates everyday conversation from emotional-support prompts, provides guided reflection, and includes session-only mood tracking and analytics.
 
